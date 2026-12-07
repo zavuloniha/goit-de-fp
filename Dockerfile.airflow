@@ -1,0 +1,24 @@
+FROM apache/airflow:2.10.5-python3.11
+
+# Встановлення Java для Apache Spark
+USER root
+
+RUN apt-get update && apt-get install -y \
+    openjdk-17-jre-headless \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# Налаштування змінних оточення
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PYSPARK_PYTHON=python3
+ENV SPARK_LOCAL_IP=127.0.0.1
+ENV PYTHONUNBUFFERED=1
+
+# Встановлення Python-бібліотек
+USER airflow
+
+RUN pip install --no-cache-dir \
+    "apache-airflow==2.10.5" \
+    "apache-airflow-providers-apache-spark==4.11.3" \
+    "pyspark==3.5.5" \
+    "requests==2.32.3"

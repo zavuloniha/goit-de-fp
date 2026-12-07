@@ -1,0 +1,29 @@
+# Environment variables and credentials
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data files and Spark checkpoints
+data/
+*.csv
+*.parquet
+
+# JDBC drivers
+*.jar
+
+# Logs
+logs/
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Spark temporary files
+spark-warehouse/
+metastore_db/
+derby.log
